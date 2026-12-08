@@ -73,6 +73,12 @@ def self_test(dest=DEFAULT_DEST):
         errors.append("pick is not one single sentence")
     if any(ch in ENTRY for ch in "?!;"):
         errors.append("pick has extra sentence-ending punctuation")
+    # A diary line is plain prose: no control characters, and no
+    # accidental double spaces from an edit.
+    if any(ord(ch) < 32 for ch in ENTRY):
+        errors.append("pick contains a control character")
+    if "  " in ENTRY:
+        errors.append("pick contains a double space")
     for must in ("thought partner", "autocomplete", "meetings",
                  "private", "listening"):
         if must not in ENTRY:
